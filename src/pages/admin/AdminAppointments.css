@@ -1,0 +1,45 @@
+/* ==================== APPOINTMENT TABS ==================== */
+.appt-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.appt-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.appt-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.appt-tab--active {
+  background: rgba(201, 168, 76, 0.1);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.appt-tab__count {
+  background: var(--color-bg-secondary);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.appt-tab--active .appt-tab__count {
+  background: rgba(201, 168, 76, 0.2);
+}

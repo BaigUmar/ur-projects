@@ -1,0 +1,220 @@
+/* ==================== ADMIN DASHBOARD ==================== */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.admin-stat-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  transition: border-color var(--transition-normal);
+}
+
+.admin-stat-card:hover {
+  border-color: var(--color-accent);
+}
+
+.admin-stat-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.admin-stat-card__icon--projects { background: rgba(201,168,76,0.12); color: var(--color-accent); }
+.admin-stat-card__icon--pending { background: rgba(232,168,76,0.12); color: var(--color-pending); }
+.admin-stat-card__icon--accepted { background: rgba(76,175,125,0.12); color: var(--color-success); }
+.admin-stat-card__icon--messages { background: rgba(201,168,76,0.12); color: var(--color-accent); }
+
+.admin-stat-card__value {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.admin-stat-card__label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* Admin Card */
+.admin-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+}
+
+.admin-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-card__header h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.admin-card__link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color var(--transition-normal);
+}
+
+.admin-card__link:hover { color: var(--color-accent-light); }
+
+.admin-card__table-wrap {
+  overflow-x: auto;
+}
+
+/* Table helpers */
+.admin-table__name {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.admin-table__sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.admin-table__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action-btn-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: 1px solid;
+}
+
+.action-btn-sm--accept {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  background: transparent;
+}
+.action-btn-sm--accept:hover {
+  background: var(--color-success);
+  color: white;
+}
+
+.action-btn-sm--reject {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  background: transparent;
+}
+.action-btn-sm--reject:hover {
+  background: var(--color-danger);
+  color: white;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.status-badge--pending {
+  background: rgba(232,168,76,0.15);
+  color: var(--color-pending);
+}
+.status-badge--accepted {
+  background: rgba(76,175,125,0.15);
+  color: var(--color-success);
+}
+.status-badge--rejected {
+  background: rgba(224,92,92,0.15);
+  color: var(--color-danger);
+}
+
+/* Recent Projects */
+.admin-recent-projects {
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-project-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-normal);
+}
+
+.admin-project-item:hover {
+  border-color: var(--color-accent);
+}
+
+.admin-project-item__img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.admin-project-item__title {
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.admin-project-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .admin-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .admin-stats { grid-template-columns: 1fr; }
+  .admin-card__header { padding: var(--space-3) var(--space-4); }
+}
